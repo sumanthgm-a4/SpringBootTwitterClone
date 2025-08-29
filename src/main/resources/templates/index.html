@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="/" style="padding-left: 10px;"><strong>Sumstagram</strong></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item active">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/profile">Profile</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/make/tweet">Tweet</a>
+                </li>
+
+                <div style="background-color: beige; border: 10px">
+                    <h6 align="center" th:text="${user.username}" style="padding-top: 10px; padding-left: 10px; padding-right: 10px; color: blue">
+                        username</h6>
+                </div>
+                <li>
+                    <a href="#" style="padding-left: 10px;">
+                        <button class="btn btn-danger my-2 my-sm-0" type="submit">Logout</button>
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h1 class="mb-4" align="center">Welcome, @<span th:text="${uname}">Guest</span>!</h1>
+
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+
+                <div th:each="tweet : ${tweets}" class="card mb-4 shadow-sm">
+                    <!-- Card Header -->
+                    <div class="card-header d-flex justify-content-between">
+                        <div>
+                            <strong th:text="'@' + ${tweet.user.username}">username</strong>
+                        </div>
+                        <small class="text-muted"
+                            th:text="${#temporals.format(tweet.createdAt, 'MMM dd, yyyy HH:mm')}">Time</small>
+                    </div>
+
+                    <!-- Card Body -->
+                    <a th:href="@{'/edit/tweet/' + ${tweet.id}}" style="color:black; text-decoration: none;">
+                        <div class="card-body">
+                            <p class="card-text fs-5" style="white-space: pre-wrap;" th:text="${tweet.tweet}"></p>
+                        </div>
+                    </a>
+
+                    <!-- Card Footer -->
+                    <div class="card-footer">
+                        <!-- Placeholder for likes, replies, etc. -->
+                        <!-- <p th:if="${tweetLikeError} and ${tweetLikeErrorTweetId} == ${tweet.id}" style="color: red;" th:text="${error}">Error message</p> -->
+                        <a th:href="@{'/like/' + ${tweet.id}}"><button class="btn btn-primary btn-sm">Like</button></a>
+                        <a th:href="@{'/dislike/' + ${tweet.id}}"><button
+                                class="btn btn-danger btn-sm">Dislike</button></a>
+                        <p class="mb-1">
+                            👍 <span th:text="${tweet.likesCount}">0</span>
+                            &nbsp;&nbsp;
+                            👎 <span th:text="${tweet.dislikesCount}">0</span>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
